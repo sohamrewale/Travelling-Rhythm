@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratangad Fort Trek - Tour Package | Travelling Rhythm</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 90px; /* Added padding to prevent fixed bottom bar from covering content */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Hero Section with Background Image */
+        .hero-section {
+            height: 400px;
+            /* Note: 'st11.jpg' must be a valid path to an image file */
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('st11.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Adjusted for better content separation */
+            margin-bottom: 0;
+            border-radius: 0;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: left;
+            color: white;
+            flex-grow: 1;
+            padding-left: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-info {
+            display: flex;
+            gap: 30px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .hero-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Content container with padding */
+        .content-container {
+            padding: 40px 20px 20px 20px;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        /* Section Headings */
+        .about-section h2, .itinerary-section h2, .things-to-carry-section h2, .activities-section h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+        
+        /* About Section */
+        .about-text {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Itinerary Section */
+        .itinerary-section {
+            margin-top: 50px;
+        }
+
+        .itinerary-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .time-schedule p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+            padding-left: 10px; /* Aligned time schedule items */
+        }
+
+        .time-schedule p strong {
+            color: #ff8c00;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        /* Inclusions & Exclusions */
+        .inclusion-exclusion-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .inclusion-card-detailed {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .inclusion-card-detailed ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .inclusion-card-detailed li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .inclusion-card-detailed li:before {
+            content: "•";
+            color: #ff8c00;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Things to Carry */
+        .things-to-carry-section {
+            margin: 40px 0;
+        }
+
+        .carry-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .carry-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carry-card.mandatory {
+            border-left: 4px solid #dc3545;
+        }
+
+        .carry-card.optional {
+            border-left: 4px solid #28a745;
+        }
+
+        .carry-card h4 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .carry-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .carry-card li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+            font-size: 14px;
+        }
+
+        .carry-card li:before {
+            content: "•";
+            color: #ff8c00;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Activities Section */
+        .activities-section {
+            margin: 40px 0;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .activity-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .activity-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .activity-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .activity-item p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Action Buttons - Inside Hero on Right */
+        .hero-action-buttons {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+            width: 280px;
+            backdrop-filter: blur(10px);
+            margin-right: 40px;
+            display: flex; /* Added flex to structure content */
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-action-buttons .price-info {
+            text-align: center;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .hero-action-buttons .price-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .hero-action-buttons .final-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff8c00;
+        }
+
+        /* Only BOOK NOW button remains, renamed to be specific */
+        .hero-action-buttons .book-now-btn-hero {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-action-buttons .book-now-btn-hero:hover {
+            background: #218838; /* Changed hover color to green for urgency/booking */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Removed all .enquire-now-btn and .book-now-btn classes from CSS to align with prompt */
+
+
+        .hero-features {
+            font-size: 12px;
+            color: #666;
+            width: 100%;
+        }
+
+        .hero-features div {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Fixed Bottom Booking Section */
+        .fixed-bottom-booking {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .bottom-booking-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-section {
+            text-align: left;
+        }
+
+        .price-section .price-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .price-section .final-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff8c00;
+        }
+
+        .button-section {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Only one button remains in the bottom bar, used the .book-btn class */
+        .book-btn {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover {
+            background: #218838; /* Changed hover color to green for urgency/booking */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        /* Removed .enquire-btn class */
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column;
+                height: auto;
+                padding: 20px 0;
+            }
+
+            .hero-content {
+                padding-left: 20px;
+                text-align: center;
+                margin-bottom: 20px;
+                padding-right: 20px;
+            }
+
+            .hero-info {
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-action-buttons {
+                margin-right: 0;
+                width: 90%;
+            }
+            
+            .content-container {
+                padding: 20px 15px;
+            }
+            
+            .inclusion-exclusion-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .carry-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .fixed-bottom-booking {
+                padding: 12px 15px;
+            }
+            
+            .bottom-booking-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .button-section {
+                width: 100%;
+            }
+            
+            .book-btn {
+                flex: 1;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        /* Button animations */
+        .hero-action-buttons .book-now-btn-hero:hover, 
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Ratangad Fort Trek</h1>
+                <div class="hero-info">
+                    <span>🗓️ 1 Night 1 Day</span>
+                    <span>📍 Ratanwadi, Maharashtra</span>
+                </div>
+            </div>
+            
+            <div class="hero-action-buttons">
+                <div class="price-info">
+                    <div class="price-label">₹799</div>
+                </div>
+                <button class="book-now-btn-hero" onclick="bookNow()">BOOK NOW</button>
+               
+                <div class="hero-features">
+                    <div>⭐ Instant Confirmation</div>
+                    <div>⭐ Best Price Guaranteed</div>
+                    <div>⭐ 1000+ Happy Customers</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-container">
+            <div class="main-content">
+                <div class="content-left">
+                    <div class="about-section">
+                        <h2>Overview by Travelling Rhythm</h2>
+                        <div class="about-text">
+                            A beautiful fort in Ahmednagar, which gives you a perfect spot for trekking is on everyone's bucket list. **Ratangad Fort** 🏰 is a historic fort that is at an elevation of **4255 ft** (1296m). Located in the western ghats, this extraordinary fort is around 23 km from Bhandardara.
+
+                            **Ratangad trek** is an **easy to moderate level trek**. It takes around 4-5 hours to reach the Ratangad fort. You will have a stimulating trekking experience, and it will energize your entire mind and body. There are many routes for trekking to the Ratangad fort, and the most popular is the route from **Ratanwadi village**. While trekking, you will come across various caves, which visitors use for camping.
+
+                            When you reach the final destination which is the Ratangad fort, you will see a **mesmerizing beauty from the top**. You can witness a **360-degree panoramic view** of several mountains. You can view the scenic beauty of all the mighty mountains and forts like **Alang, Madan, Kulang, Harishchandragad**, and many more. Not only this but there is an astonishing view of the **Bhandardara Lake** which will be a treat for your eyes. The splendid and gradual **sunset** is a major attraction here. You can also feel the strong wind everywhere which will rejuvenate your mind and soul.
+                        </div>
+                    </div>
+
+                    <div class="itinerary-section">
+                        <h2>Itinerary: Mumbai to Mumbai (1 Day)</h2>
+                        
+                        <div class="itinerary-card">
+                            <h3>Mumbai (Borivali to Borivali)</h3>
+                            <p><em>Day 1: Late Night Departures</em></p>
+                            
+                            <h4>Pickup Points</h4>
+                            <div class="time-schedule">
+                                <p><strong>10:00 PM:</strong> Report to The Trekleaders at Borivali National Park</p>
+                                <p><strong>10:05 PM:</strong> Samta Nagar, Kandivali</p>
+                                <p><strong>10:15 PM:</strong> Sufi Irani Cafe, Goregaon</p>
+                                <p><strong>10:30 PM:</strong> Hanuman Road Bus Stop Andheri</p>
+                                <p><strong>10:45 PM:</strong> Kalanagar Bust Stop, Bandra</p>
+                                <p><strong>11:00 PM:</strong> Everard Nagar-Sion</p>
+                                <p><strong>11:10 PM:</strong> Amar Mahal Palace</p>
+                                <p><strong>11:45 PM:</strong> Teen Hath Naka, Thane</p>
+                            </div>
+                            
+                            <h4>Day 2: Trek Day</h4>
+                            <div class="time-schedule">
+                                <p><strong>12:15 AM:</strong> Kalyan Bypass</p>
+                                <p><strong>05:00 AM:</strong> Reach base village and rest in the bus</p>
+                                <p><strong>05:30 AM:</strong> Get freshen up and have **Breakfast**</p>
+                                <p><strong>06:00 AM:</strong> Start the trek towards **Ratangad Fort** 🥾</p>
+                                <p><strong>09:30 AM:</strong> Reach at the **Peak** and enjoy beautiful **Panoramic views of Sahyadri**. Explore the Fort. Relax for some time.</p>
+                                <p><strong>11:00 AM:</strong> Start Descending towards base village</p>
+                                <p><strong>02:00 PM:</strong> Reach base village and have **Lunch** (Veg Thali)</p>
+                                <p><strong>04:00 PM:</strong> Start return journey to Mumbai 🚌</p>
+                                <p><strong>10:00 PM:</strong> Reach Mumbai. (Arrival time is subjective to the traffic and weather conditions)</p>
+                            </div>
+                        </div>
+
+                        <div class="inclusion-exclusion-section">
+                            <div class="inclusion-card-detailed">
+                                <h3 style="color: #28a745; margin-bottom: 20px;">✅ Inclusions</h3>
+                                <ul>
+                                    <li>Private Transportation by AC Bus from Borivali</li>
+                                    <li>Breakfast & Tea</li>
+                                    <li>Lunch (Veg Thali)</li>
+                                    <li>Trek Leader Charges</li>
+                                    <li>Trek Expertise Charges</li>
+                                    <li>Forest Entry Charges</li>
+                                    <li>First Aid Charges</li>
+                                </ul>
+                            </div>
+
+                            <div class="inclusion-card-detailed">
+                                <h3 style="color: #dc3545; margin-bottom: 20px;">❌ Exclusions</h3>
+                                <ul>
+                                    <li>Travel till pickup points</li>
+                                    <li>5% GST on Booking Tickets</li>
+                                    <li>Any kind of personal expense like Mineral water/lime water/Soft Drinks/Extra snacks or meals</li>
+                                    <li>Any kind of cost which is not mentioned and included in the inclusion of this package</li>
+                                    <li>All expenses incurred due to unforeseen and unavoidable circumstances like roadblocks, bad weather</li>
+                                    <li>Any medical/Emergency evacuations if required</li>
+                                    <li>Any kind of Insurance</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="things-to-carry-section">
+                            <h2>Things to Carry</h2>
+                            <div class="carry-cards">
+                                <div class="carry-card mandatory">
+                                    <h4>🎒 Mandatory Items</h4>
+                                    <ul>
+                                        <li>ID proof</li>
+                                        <li>Backpack (waterproof or covered with waterproof cover)</li>
+                                        <li>Trekking shoes or any sports shoes with a **Good grip**</li>
+                                        <li>Trekking pants (compulsory), 2 T-Shirts (Preferably full sleeves)</li>
+                                        <li>Raincoat/ waterproof jacket/ windcheater</li>
+                                        <li>Handnapkin/Towel</li>
+                                        <li>Water **2-3 liters**</li>
+                                        <li>Ready-to-eat food like plum cakes, Dry fruits, dry snacks and biscuits, Chikki, chocolate bars</li>
+                                        <li>Torch</li>
+                                        <li>Personal Medicines and Personal First aid</li>
+                                    </ul>
+                                </div>
+
+                                <div class="carry-card optional">
+                                    <h4>💼 Optional Items</h4>
+                                    <ul>
+                                        <li>To change after trekking - Facewash, Extra pants/shorts, Extra T-shirt, sleeper/floaters</li>
+                                        <li>An extra bag to carry your trekking shoes, innerwear</li>
+                                        <li>Sweater For bus journey</li>
+                                        <li>Electoral or Glucose D powder</li>
+                                        <li>Portable Phone Charger, Earphones</li>
+                                        <li>Sun protection cap, sunglasses, Sunscreen lotion</li>
+                                        <li>Toothbrush-toothpaste</li>
+                                        <li>Proper face mask or shield</li>
+                                        <li>Sanitizer</li>
+                                        <li>Extra Pair of clothes</li>
+                                    </ul>
+                                    <p style="font-size: 12px; color: #666; margin-top: 10px; font-style: italic;">
+                                        **Note:** Please wear Full sleeves and Full Track Pants, this will protect your body and skin from Sun/Thorns/Insects/Prickles, etc.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="activities-section">
+                            <h2>Things to do at Ratangad Fort</h2>
+                            <div class="activities-grid">
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏰</div>
+                                    <h4>Trek to the Summit</h4>
+                                    <p>The primary activity at Ratangad is trekking to the summit of the fort. Navigate through lush forests, rocky trails, and ancient structures.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏛️</div>
+                                    <h4>Explore the Fort Complex</h4>
+                                    <p>Explore the fort complex including the Amruteshwar Temple, various chambers, water cisterns, and bastions that have stood the test of time.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">🌄</div>
+                                    <h4>Panoramic Views</h4>
+                                    <p>Enjoy breathtaking 360-degree views of Sahyadri mountain range, Alang, Madan, Kulang, Harishchandragad, and sparkling Bhandardara Lake.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">🌅</div>
+                                    <h4>Sunset and Sunrise</h4>
+                                    <p>Witness the captivating sunset and sunrise. The changing hues of the sky against the backdrop of the mountains create a magical ambiance.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">⛺</div>
+                                    <h4>Camping Experience</h4>
+                                    <p>Spend a night under the starry sky by camping near Ratangad. Enjoy tranquility, bonfire, and stargazing for a memorable experience.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">🐦</div>
+                                    <h4>Bird Watching</h4>
+                                    <p>Ratangad is home to a variety of bird species. Spot colorful avian species in their natural habitat and listen to melodious calls.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏞️</div>
+                                    <h4>Visit Bhandardara Lake</h4>
+                                    <p>After descending, visit the nearby Bhandardara Lake. Enjoy a leisurely picnic by the lake's serene shores, surrounded by picturesque landscapes.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">💧</div>
+                                    <h4>Visit Randha Falls</h4>
+                                    <p>While in the vicinity, visit the Randha Falls near Bhandardara. Marvel at the cascading waterfall amidst lush greenery.</p>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">👥</div>
+                                    <h4>Interact with Locals</h4>
+                                    <p>Engage with the friendly locals of Ratanwadi village and learn about their way of life, culture, and traditions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed-bottom-booking">
+            <div class="bottom-booking-content">
+                <div class="price-section">
+                    <div class="price-label">Starting price</div>
+                    <div class="final-price">₹799</div>
+                </div>
+                <div class="button-section">
+                    <button class="book-btn" onclick="bookNow()">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Book Now button functionality (Updated with specific message and WhatsApp number)
+        function bookNow() {
+            const trekName = "Ratangad Trek";
+            const price = "₹799"; 
+            const message = `Hi Travelling Rhythm! I want to book this package: ${trekName} at ${price} per Adult. Please help me with the booking process and available dates.`;
+            const whatsappNumber = '919082155051'; // Your WhatsApp number
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

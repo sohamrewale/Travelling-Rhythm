@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travelling Rhythm</title>
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER STYLES ===== */
+    header {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 12px;
+      z-index: 10;
+    }
+
+    header h1 {
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #FFA500;
+    }
+
+    nav a.active::after {
+      content: "";
+      display: block;
+      height: 3px;
+      background: #FFA500;
+      width: 100%;
+      margin-top: 5px;
+      border-radius: 3px;
+    }
+
+    /* ===== SLIDER STYLES ===== */
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.show {
+      opacity: 1;
+    }
+
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      z-index: 5;
+    }
+
+    .content h2 {
+      font-size: 60px;
+      margin: 10px 0;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    }
+
+    .content p {
+      font-size: 22px;
+    }
+
+    .nav-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      z-index: 5;
+    }
+
+    .nav-buttons span {
+      background: rgba(0,0,0,0.5);
+      color: white;
+      padding: 15px;
+      cursor: pointer;
+      font-size: 24px;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      z-index: 5;
+    }
+
+    .dots span {
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
+      display: inline-block;
+      background: white;
+      border-radius: 50%;
+      cursor: pointer;
+      opacity: 0.5;
+    }
+
+    .dots .active {
+      opacity: 1;
+    }
+
+    /* ===== SECTION TITLE STYLES ===== */
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin: 60px 0 20px;
+      color: #333;
+    }
+
+    /* ===== WEEKEND & BACKPACKING TRIPS STYLES ===== */
+    .weekend-trips-section {
+      max-width: 1100px;
+      margin: 40px auto;
+      font-family: Arial, sans-serif;
+    }
+
+    .weekend-trips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 250px 250px;
+      gap: 20px;
+    }
+
+    .trip-category-card {
+      cursor: pointer;
+      border-radius: 10px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 20px;
+      color: white;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .trip-category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 22px rgba(0,0,0,0.35);
+    }
+
+    .trip-category-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      border-radius: 10px;
+    }
+
+    .trip-category-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .trip-category-content h3 {
+      margin: 0 0 5px;
+      font-size: 22px;
+    }
+
+    .trip-category-content p {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .view-tours-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid white;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* ===== UPCOMING WEEKEND TREKS STYLES ===== */
+    .upcoming-treks-section {
+      max-width: 1150px;
+      margin: 50px auto;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .upcoming-treks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .trek-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 260px;
+      text-align: left;
+      transition: transform 0.3s ease;
+    }
+
+    .trek-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .trek-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: orange;
+      color: white;
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    .trek-card-content {
+      padding: 15px;
+    }
+
+    .trek-card-content h3 {
+      font-size: 16px;
+      margin: 0;
+      color: #333;
+    }
+
+    .trek-card-content p {
+      font-size: 13px;
+      color: #888;
+      margin: 5px 0 10px;
+    }
+
+    .more-info-btn {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid black;
+      border-radius: 8px;
+      color: black;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* ===== BACKPACKING TRIPS STYLES ===== */
+    .backpacking-trips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 20px;
+      width: 90%;
+      margin: 0 auto 50px;
+    }
+
+    .backpacking-trip-card {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      border-radius: 10px;
+      overflow: hidden;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      min-height: 260px;
+      height: 260px;
+    }
+
+    .backpacking-trip-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.15));
+    }
+
+    .backpacking-price-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ff8906;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    .backpacking-trip-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .book-now-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 6px;
+      background: #ff8906;
+      border: none;
+      color: white;
+      margin-top: 12px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    .book-now-btn:hover {
+      background: #e57a04;
+    }
+
+    /* ===== SNOW TREK STYLES ===== */
+    .snow-trek-card {
+      position: relative;
+      width: 90%;
+      max-width: 1200px;
+      margin: 50px auto;
+      height: 380px;
+      background: url('trek2.jpg') no-repeat center/cover;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .snow-trek-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.2));
+      z-index: 0;
+    }
+
+    .snow-price {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ff8906;
+      color: white;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .snow-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .snow-content h3 {
+      font-size: 24px;
+      margin: 0 0 12px;
+      font-weight: bold;
+    }
+
+    .snow-btn {
+      display: inline-block;
+      background: #ff8906;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .snow-btn:hover {
+      background: #e57a04;
+    }
+
+    /* ===== GALLERY STYLES ===== */
+    .gallery-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      background: #000;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 10px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    }
+
+    /* ===== FEATURES STYLES ===== */
+    .features-section {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .features-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+      color: #222;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      padding: 25px 20px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card span {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #222;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER STYLES ===== */
+    .footer {
+      background: #fff8f0;
+      padding: 40px 20px;
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .footer-nav {
+      margin-bottom: 30px;
+    }
+
+    .footer-nav a {
+      margin: 0 20px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover {
+      color: #ff5722;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid #f5c99f;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: #333;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .social-btn i {
+      font-size: 1.2rem;
+    }
+
+    .whatsapp i { color: #25d366; }
+    .instagram i { color: #e4405f; }
+
+    /* ===== RESPONSIVE STYLES ===== */
+    @media (max-width: 992px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-nav a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      .social-links {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER SECTION ===== -->
+  <header>
+    <h1>Travelling Rhythm</h1>
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <!--a href="/login.html">Login</a-->
+    </nav>
+  </header>
+
+  <!-- ===== HERO SLIDER SECTION ===== -->
+  <div class="slider">
+    <div class="slides" id="slides">
+      <div class="slide show" data-title="Sahyadri Ranges" style="background-image:url('slide1.jpg')"></div>
+      <div class="slide" data-title="Beautiful Maharashtra" style="background-image:url('slide2.jpg')"></div>
+      <div class="slide" data-title="Monsoon Treks" style="background-image:url('slide3.jpg')"></div>
+      <div class="slide" data-title="Himachal Trips" style="background-image:url('slide4.jpg')"></div>
+    </div>
+    <div class="content">
+      <h2 id="slideTitle">Sahyadri Ranges</h2>
+      <p>Explore Beautiful Places</p>
+    </div>
+    <div class="nav-buttons">
+      <span id="prev">&#10094;</span>
+      <span id="next">&#10095;</span>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- ===== WEEKEND & BACKPACKING TRIPS SECTION ===== -->
+  <section class="weekend-trips-section">
+    <h2 class="section-title">— WEEKEND & BACKPACKING TRIPS —</h2>
+
+    <div class="weekend-trips-grid">
+      <!-- Sahyadri Treks -->
+      <div class="trip-category-card" onclick="window.location.href='st.html'" style="background: url('slide5.jpg') center/cover no-repeat;">
+        <div class="trip-category-content">
+          <h3>Sahyadri Treks</h3>
+          <p>TREKS 12 &nbsp;&nbsp; STARTING FROM ₹399</p>
+          <a href="st.html" class="view-tours-btn">VIEW TOURS</a>
+        </div>
+      </div>
+
+      <!-- Camping Treks -->
+      <div class="trip-category-card" onclick="window.location.href='ct.html'" style="background: url('slide1.jpg') center/cover no-repeat;">
+        <div class="trip-category-content">
+          <h3>Camping Treks</h3>
+        </div>
+      </div>
+
+      <!-- Backpacking Trips -->
+      <div class="trip-category-card" onclick="window.location.href='bp.html'" style="background: url('slide7.jpg') center/cover no-repeat;">
+        <div class="trip-category-content">
+          <h3>Backpacking Trips</h3>
+        </div>
+      </div>
+
+      <!-- Himalayan Treks -->
+      <div class="trip-category-card" onclick="window.location.href='ht.html'" style="background: url('slide8.jpg') center/cover no-repeat;">
+        <div class="trip-category-content">
+          <h3>Himalayan Treks</h3>
+          <p>TREKS 3 &nbsp;&nbsp; STARTING FROM ₹5,499</p>
+          <span class="view-tours-btn">VIEW TOURS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UPCOMING WEEKEND TREKS SECTION ===== -->
+  <section class="upcoming-treks-section">
+    <h2 class="section-title">Upcoming Weekend Treks</h2>
+
+    <div class="upcoming-treks-grid">
+      <!-- Harishchandra Gad Trek -->
+      <div class="trek-card">
+        <div style="position: relative;">
+          <img src="up1.jpg" alt="Harishchandra Gad Trek">
+          <span class="price-tag">₹ 799 per Adult</span>
+        </div>
+        <div class="trek-card-content">
+          <h3>Harishchandra Gad Trek</h3>
+          <p>Weekend Batch</p>
+          <a href="harishchandragad.html" class="more-info-btn">More Info</a>
+        </div>
+      </div>
+
+      <!-- Ratangad Fort Trek -->
+      <div class="trek-card">
+        <div style="position: relative;">
+          <img src="up2.jpg" alt="Ratangad Fort Trek">
+          <span class="price-tag">₹ 799 per Adult</span>
+        </div>
+        <div class="trek-card-content">
+          <h3>Ratangad Fort Trek</h3>
+          <p>Weekend Batch</p>
+          <a href="ratangad.html" class="more-info-btn">More Info</a>
+        </div>
+      </div>
+
+      <!-- Kalsubai Trek -->
+      <div class="trek-card">
+        <div style="position: relative;">
+          <img src="up3.jpg" alt="Kalsubai Trek">
+          <span class="price-tag">₹ 799 per Adult</span>
+        </div>
+        <div class="trek-card-content">
+          <h3>Kalsubai Trek</h3>
+          <p>Weekend Batch</p>
+          <a href="kalsubaitrek.html" class="more-info-btn">More Info</a>
+        </div>
+      </div>
+
+      <!-- Devkund Waterfall Trek -->
+      <div class="trek-card">
+        <div style="position: relative;">
+          <img src="up4.jpg" alt="Devkund Waterfall Trek">
+          <span class="price-tag">₹ 1,099 per Adult</span>
+        </div>
+        <div class="trek-card-content">
+          <h3>Devkund Waterfall Trek</h3>
+          <p>Weekend Batch</p>
+          <a href="devkund.html" class="more-info-btn">More Info</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BACKPACKING TRIPS SECTION ===== -->
+  <section>
+    <h2 class="section-title">Upcoming Backpacking Trips</h2>
+
+    <div class="backpacking-trips-grid">
+      <!-- Himachal -->
+      <div class="backpacking-trip-card" style="background-image: url('trip1.jpg');">
+        <div class="backpacking-price-tag">₹13,999 per Adult</div>
+        <div class="backpacking-trip-content">
+          <h3>Himachal Backpacking</h3>
+          <a href="#" class="book-now-btn" onclick="bookPackage('Himachal Backpacking', '₹13,999 per Adult')">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Sikkim -->
+      <div class="backpacking-trip-card" style="background-image: url('trip2.jpg');">
+        <div class="backpacking-price-tag">₹14,999 per Adult</div>
+        <div class="backpacking-trip-content">
+          <h3>Sikkim Backpacking</h3>
+          <a href="#" class="book-now-btn" onclick="bookPackage('Sikkim Backpacking', '₹14,999 per Adult')">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Malvan -->
+      <div class="backpacking-trip-card" style="background-image: url('trip3.jpg');">
+        <div class="backpacking-price-tag">₹5,999 per Adult</div>
+        <div class="backpacking-trip-content">
+          <h3>Malvan Beach Scuba Dive</h3>
+          <a href="#" class="book-now-btn" onclick="bookPackage('Malvan Beach Scuba Dive', '₹5,999 per Adult')">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Hampi -->
+      <div class="backpacking-trip-card" style="background-image: url('trip4.jpg');">
+        <div class="backpacking-price-tag">₹8,999 per Adult</div>
+        <div class="backpacking-trip-content">
+          <h3>Hampi Backpacking</h3>
+          <a href="#" class="book-now-btn" onclick="bookPackage('Hampi Backpacking', '₹8,999 per Adult')">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SNOW TREK SECTION ===== -->
+  <section class="snow-trek-card">
+    <div class="snow-price">₹12,999 per Adult</div>
+    <div class="snow-content">
+      <h3>Upcoming Snow Trek</h3>
+      <a href="#" class="snow-btn" onclick="bookPackage('Upcoming Snow Trek', '₹12,999 per Adult')">Book Now</a>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section>
+    <h2 class="section-title">Best of Travelling Rhythm</h2>
+    
+    <div class="gallery-section">
+      <div class="gallery-item">
+        <img src="slide1.jpg" alt="Slide 1">
+        <div class="gallery-caption">Slide 1</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="slide2.jpg" alt="Slide 2">
+        <div class="gallery-caption">Slide 2</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="slide3.jpg" alt="Slide 3">
+        <div class="gallery-caption">Slide 3</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="slide4.jpg" alt="Slide 4">
+        <div class="gallery-caption">Slide 4</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="slide5.jpg" alt="Slide 5">
+        <div class="gallery-caption">Slide 5</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="slide6.jpg" alt="Slide 6">
+        <div class="gallery-caption">Slide 6</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="slide7.jpg" alt="Slide 7">
+        <div class="gallery-caption">Slide 7</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="slide8.jpg" alt="Slide 8">
+        <div class="gallery-caption">Slide 8</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY TRAVELLING RHYTHM SECTION ===== -->
+  <section class="features-section">
+    <h2>Why Travelling Rhythm</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span>👨‍✈️</span>
+        <h3>Professional Team Leaders</h3>
+        <p>Our team leaders inspire, guide, and ensure unforgettable adventure experiences with care and safety.</p>
+      </div>
+
+      <div class="feature-card">
+        <span>❤️</span>
+        <h3>Health & Safety</h3>
+        <p>Safety is our top priority — secure, enjoyable, and stress-free experiences for every traveler.</p>
+      </div>
+
+      <div class="feature-card">
+        <span>🌍</span>
+        <h3>Unique Destinations</h3>
+        <p>Explore hidden gems and authentic experiences curated specially for Travelling Rhythm explorers.</p>
+      </div>
+
+      <div class="feature-card">
+        <span>🤝</span>
+        <h3>Community & Friends</h3>
+        <p>Travel with like-minded people, make lifelong friends, and share memorable adventures together.</p>
+      </div>
+
+      <div class="feature-card">
+        <span>🏡</span>
+        <h3>Comfortable Stays</h3>
+        <p>We offer stunning accommodations that let you immerse in the beauty of your surroundings.</p>
+      </div>
+
+      <div class="feature-card">
+        <span>✈️</span>
+        <h3>Seamless Travel</h3>
+        <p>Hassle-free travel planning with a smooth experience that makes every journey memorable.</p>
+      </div>
+
+      <div class="feature-card">
+        <span>📸</span>
+        <h3>Memorable Experiences</h3>
+        <p>Create unforgettable memories with curated adventures, perfect for capturing moments that last forever.</p>
+      </div>
+
+      <div class="feature-card">
+        <span>💡</span>
+        <h3>Expert Guidance</h3>
+        <p>Our experts provide tips, tricks, and travel hacks so your journey is smarter, safer, and more enjoyable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER SECTION ===== -->
+  <footer class="footer">
+    <div class="footer-nav">
+      <a href="main.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="condition.html">Terms & Conditions</a>
+    </div>
+
+    <div class="social-links">
+      <a href="https://wa.me/919082155051?text=Hello%20Travelling%20Rhythm!" class="social-btn whatsapp">
+        <i class="fab fa-whatsapp"></i> Whatsapp
+      </a>
+      <a href="https://www.instagram.com/travellingrhythm/" class="social-btn instagram">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== SLIDER FUNCTIONALITY =====
+    let slides = document.querySelectorAll(".slide");
+    let dotsContainer = document.getElementById("dots");
+    let title = document.getElementById("slideTitle");
+    let currentIndex = 0;
+    let timer;
+
+    // Create dots
+    slides.forEach((_, index) => {
+      let dot = document.createElement("span");
+      if(index === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => showSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    let dots = document.querySelectorAll(".dots span");
+
+    function showSlide(index) {
+      slides[currentIndex].classList.remove("show");
+      dots[currentIndex].classList.remove("active");
+      currentIndex = index;
+      slides[currentIndex].classList.add("show");
+      dots[currentIndex].classList.add("active");
+      title.innerText = slides[currentIndex].getAttribute("data-title");
+      resetTimer();
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      showSlide((currentIndex + 1) % slides.length);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      showSlide((currentIndex - 1 + slides.length) % slides.length);
+    });
+
+    function autoSlide() {
+      showSlide((currentIndex + 1) % slides.length);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(autoSlide, 5000); // every 5 seconds
+    }
+
+    resetTimer();
+
+    // ===== BOOKING FUNCTIONALITY =====
+    function bookPackage(packageName, price) {
+      const message = `Hi Travelling Rhythm! I want to book this package: ${packageName} at ${price}`;
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/919082155051?text=${encodedMessage}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+  </script>
+</body>
+</html>

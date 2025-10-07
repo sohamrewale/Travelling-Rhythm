@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahyradri Camping Treks</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f9fa;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: url("slide1.jpg") no-repeat center center/cover;
+      height: 70vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 10%;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), rgba(0,0,0,0));
+      z-index: 1;
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-size: 3rem;
+      z-index: 2;
+      position: relative;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin: 20px 10%;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .breadcrumb a {
+      color: #ff9800;
+      text-decoration: none;
+    }
+
+    .breadcrumb span {
+      margin: 0 5px;
+      color: #888;
+    }
+
+    /* Description */
+    .description {
+      margin: 0 10% 40px 10%;
+      font-size: 16px;
+      color: #444;
+    }
+
+    /* Trek Cards Section */
+    .trek-section {
+      padding: 40px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 25px;
+      color: #222;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 360px;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ff9800;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .card-content {
+      flex: 1;
+      padding: 10px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fff;
+      color: #111;
+    }
+
+    .card-content h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: #111;
+      font-weight: bold;
+    }
+
+    .card-content p {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-footer span {
+      font-size: 12px;
+      color: #555;
+    }
+
+    .book-btn {
+      border: 1px solid #000;
+      background: #000;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Camping Section */
+    .camping-section {
+      background: #ffe5d1; /* changed rectangle color */
+      text-align: center;
+      padding: 50px 20px;
+      margin: 0 10% 40px 10%;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .camping-section h2 {
+      font-size: 28px;
+      color: #222;
+      margin-bottom: 15px;
+    }
+
+    .camping-section p {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .camping-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #ff5722;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .camping-btn:hover {
+      background: #e64a19;
+    }
+
+    /* Footer */
+    .footer {
+      background: #fff8f0;
+      padding: 40px 20px;
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .footer-nav {
+      margin-bottom: 30px;
+    }
+
+    .footer-nav a {
+      margin: 0 20px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover {
+      color: #ff5722;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid #f5c99f;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: #333;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .social-btn i {
+      font-size: 1.2rem;
+    }
+
+    /* Platform Colors */
+    .youtube i { color: #ff0000; }
+    .linkedin i { color: #0077b5; }
+    .whatsapp i { color: #25d366; }
+    .facebook i { color: #1877f2; }
+    .instagram i { color: #e4405f; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .card-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-nav a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      .social-links {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Sahyadri Camping Treks</h1>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="main.html">Home</a> <span>&gt;</span>
+    <span>Camping Treks</span>
+  </div>
+
+  <!-- Description -->
+  <div class="description">
+    <p>
+      The Sahyadris, a proud stretch of the Western Ghats,
+      are a paradise for trekkers where forts, waterfalls,
+      and green valleys blend into unforgettable adventures.
+      Near Mumbai and Pune, popular treks like Karnala,
+      Lohagad, Tikona, Visapur, and Rajmachi draw beginners
+      and nature lovers with misty slopes and sweeping views, 
+      while trails like Andharban and Devkund take you deep into 
+      forests and to sparkling waterfalls. For those seeking a challenge, 
+      Kalsubai, the highest peak in Maharashtra, and Harishchandragad
+      with its dramatic Konkan Kada cliff promise thrilling climbs and 
+      breathtaking panoramas.
+    </p>
+  </div>
+
+  <!-- Camping Section -->
+  <section class="camping-section">
+    <h2>🏕️ Camping Season is Coming Soon!</h2>
+    <p>Get ready to experience magical nights under the stars, bonfires, and adventure-filled camping in the Sahyadris.</p>
+    <a href="st.html" class="camping-btn">Checkout Sahyadri Treks</a>
+  </section>
+
+  <!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-nav">
+    <a href="main.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="condition.html">Terms & Conditions</a>
+  </div>
+
+  <div class="social-links">
+    <a href="https://wa.me/919082155051?text=Hello%20Travelling%20Rhythm!" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+    <a href="https://www.instagram.com/travellingrhythm/" class="social-btn instagram"><i class="fab fa-instagram"></i> Instagram</a>
+  </div>
+</footer>
+
+<!-- FontAwesome for icons -->
+<script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+<style>
+.footer {
+  background: #fff8f0;
+  padding: 40px 20px;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-nav {
+  margin-bottom: 30px;
+}
+
+.footer-nav a {
+  margin: 0 20px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+  color: #ff5722;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid #f5c99f;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.social-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.social-btn i {
+  font-size: 1.2rem;
+}
+
+/* Platform Colors */
+.youtube i { color: #ff0000; }
+.linkedin i { color: #0077b5; }
+.whatsapp i { color: #25d366; }
+.facebook i { color: #1877f2; }
+.instagram i { color: #e4405f; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-nav a {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .social-links {
+    flex-direction: column;
+  }
+}
+</style>
+
+
+ <!-- Script -->
+  <script>
+    let slides = document.querySelectorAll(".slide");
+    let dotsContainer = document.getElementById("dots");
+    let title = document.getElementById("slideTitle");
+    let currentIndex = 0;
+    let timer;
+
+    // Create dots
+    slides.forEach((_, index) => {
+      let dot = document.createElement("span");
+      if(index === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => showSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    let dots = document.querySelectorAll(".dots span");
+
+    function showSlide(index) {
+      slides[currentIndex].classList.remove("show");
+      dots[currentIndex].classList.remove("active");
+      currentIndex = index;
+      slides[currentIndex].classList.add("show");
+      dots[currentIndex].classList.add("active");
+      title.innerText = slides[currentIndex].getAttribute("data-title");
+      resetTimer();
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      showSlide((currentIndex + 1) % slides.length);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      showSlide((currentIndex - 1 + slides.length) % slides.length);
+    });
+
+    function autoSlide() {
+      showSlide((currentIndex + 1) % slides.length);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(autoSlide, 5000); // every 5 sec
+    }
+
+    resetTimer();
+  </script>
+</body>
+</html>
